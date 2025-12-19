@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sibane Ngubane | Application Developer & AI Specialist</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap">
+    <style>
+        :root {
+            --dev-blue: #2563EB;
+            --ai-purple: #7C3AED;
+            --ethics-teal: #0D9488;
+            --dark-bg: #0F172A;
+            --card-bg: #1E293B;
+            --text-light: #F8FAFC;
+            --text-gray: #94A3B8;
+            --accent-green: #10B981;
+            --gradient-dev: linear-gradient(135deg, #2563EB 0%, #7C3AED 100%);
+            --gradient-ethics: linear-gradient(135deg, #0D9488 0%, #10B981 100%);
+            --shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        .header {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 1.2rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: var(--gradient-dev);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .logo-badge {
+            background: var(--gradient-dev);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .nav-link {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            padding: 5px 0;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+        
+        .nav-link:hover {
+            color: var(--dev-blue);
+        }
+        
+        .nav-link.active {
+            color: var(--dev-blue);
+        }
+        
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: var(--gradient-dev);
+            bottom: 0;
+            left: 0;
+            border-radius: 2px;
+        }
+        
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 160px 0 100px;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(30, 41, 59, 0.9)),
+                        url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxkZWZzPjxwYXR0ZXJuIGlkPSJwYXR0ZXJuIiB4PSIwIiB5PSIwIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSg0NSkiPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjAyKSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNwYXR0ZXJuKSIvPjwvc3ZnPg==');
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .badge {
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .badge-dev {
+            background: rgba(37, 99, 235, 0.2);
+            color: var(--dev-blue);
+            border: 1px solid rgba(37, 99, 235, 0.3);
+        }
+        
+        .badge-ethics {
+            background: rgba(13, 148, 136, 0.2);
+            color: var(--ethics-teal);
+            border: 1px solid rgba(13, 148, 136, 0.3);
+        }
+        
+        .hero-title {
+            font-size: 3.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, var(--text-light), var(--dev-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+        }
+        
+        .hero-highlight {
+            color: var(--accent-green);
+            font-weight: 600;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn-primary {
+            background: var(--gradient-dev);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-light);
+            padding: 12px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-3px);
+        }
+        
+        /* Section Common */
+        .section {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            font-size: 2.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 4px;
+            background: var(--gradient-dev);
+            bottom: -10px;
+            left: 0;
+            border-radius: 2px;
+        }
+        
+        .section-subtitle {
+            color: var(--text-gray);
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+            max-width: 700px;
+        }
+        
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-light);
+        }
+        
+        .about-text p {
+            margin-bottom: 1.5rem;
+            color: var(--text-gray);
+        }
+        
+        .qualification-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .qualification-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            background: var(--gradient-dev);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        .qualification-content h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+        }
+        
+        .qualification-content .date {
+            color: var(--accent-green);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .stat-item {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: var(--transition);
+        }
+        
+        .stat-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+        
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: var(--gradient-dev);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+        
+        /* Skills Section */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        
+        .skill-category {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .skill-category:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow);
+        }
+        
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .category-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+        
+        .category-title {
+            font-size: 1.4rem;
+        }
+        
+        .skill-items {
+            list-style: none;
+        }
+        
+        .skill-item {
+            margin-bottom: 1rem;
+            padding: 0.8rem;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.03);
+            display: flex;
+            align-items: center;
+            transition: var(--transition);
+        }
+        
+        .skill-item:hover {
+            background: rgba(37, 99, 235, 0.1);
+            transform: translateX(5px);
+        }
+        
+        .skill-name {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .skill-name i {
+            color: var(--dev-blue);
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* Experience Section */
+        .experience-timeline {
+            position: relative;
+            max-width: 800px;
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--gradient-dev);
+            left: 0;
+            top: 5px;
+            z-index: 2;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            height: calc(100% + 3rem);
+            background: var(--dev-blue);
+            left: 9px;
+            top: 25px;
+            opacity: 0.2;
+        }
+        
+        .timeline-item:last-child::after {
+            display: none;
+        }
+        
+        .timeline-content {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 2rem;
+            border-left: 4px solid var(--dev-blue);
+        }
+        
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+        
+        .timeline-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.3rem;
+        }
+        
+        .timeline-subtitle {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+        }
+        
+        .timeline-tag {
+            background: rgba(37, 99, 235, 0.2);
+            color: var(--dev-blue);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .timeline-list {
+            list-style: none;
+        }
+        
+        .timeline-list li {
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .timeline-list li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--dev-blue);
+        }
+        
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: var(--transition);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow);
+        }
+        
+        .project-header {
+            height: 200px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .project-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.8));
+            display: flex;
+            align-items: flex-end;
+            padding: 1.5rem;
+        }
+        
+        .project-type {
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--dark-bg);
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .project-content {
+            padding: 2rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .project-title {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+        
+        .project-description {
+            color: var(--text-gray);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            flex-grow: 1;
+        }
+        
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .tech-tag {
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--dev-blue);
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .tech-tag.ethics {
+            background: rgba(13, 148, 136, 0.1);
+            color: var(--ethics-teal);
+        }
+        
+        .project-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: auto;
+        }
+        
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            padding: 8px 16px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .project-link:hover {
+            color: var(--dev-blue);
+            background: rgba(37, 99, 235, 0.1);
+        }
+        
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+        
+        .contact-info {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 2.5rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .contact-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            background: var(--gradient-dev);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        .contact-text h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+        
+        .contact-form {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 2.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: var(--text-light);
+            font-family: 'Inter', sans-serif;
+            transition: var(--transition);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--dev-blue);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        /* Footer */
+        .footer {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 3rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-link {
+            width: 45px;
+            height: 45px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .social-link:hover {
+            background: var(--gradient-dev);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            margin-top: 2rem;
+            width: 100%;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-content,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-title {
+                font-size: 2.8rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                flex-direction: column;
+                background: var(--dark-bg);
+                padding: 2rem;
+                transition: var(--transition);
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .hero-title {
+                font-size: 2.4rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .skills-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section {
+                padding: 70px 0;
+            }
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+        
+        .delay-1 {
+            animation-delay: 0.2s;
+        }
+        
+        .delay-2 {
+            animation-delay: 0.4s;
+        }
+        
+        .delay-3 {
+            animation-delay: 0.6s;
+        }
+        
+        .delay-4 {
+            animation-delay: 0.8s;
+        }
+        
+        /* Recruiter Focus */
+        .recruiter-box {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(124, 58, 237, 0.1));
+            border-left: 4px solid var(--dev-blue);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+        
+        .recruiter-box h4 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 0.8rem;
+            color: var(--text-light);
+        }
+        
+        .recruiter-box p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+        }
+        
+        /* Featured Project Highlight */
+        .featured-project {
+            border: 2px solid var(--ethics-teal);
+            position: relative;
+        }
+        
+        .featured-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--ethics-teal);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+        
+        .project-count {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .project-count h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent-green);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav-container">
+                <div class="logo">
+                    <span>Sibane Ngubane</span>
+                    <span class="logo-badge">Application Developer</span>
+                </div>
+                
+                <div class="nav-links">
+                    <a href="#home" class="nav-link active">Home</a>
+                    <a href="#about" class="nav-link">About</a>
+                    <a href="#skills" class="nav-link">Skills</a>
+                    <a href="#experience" class="nav-link">Experience</a>
+                    <a href="#projects" class="nav-link">Projects</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                </div>
+                
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content animate">
+                <div class="hero-badge">
+                    <span class="badge badge-dev">
+                        <i class="fas fa-code"></i>
+                        Application Developer
+                    </span>
+                    <span class="badge badge-ethics">
+                        <i class="fas fa-balance-scale"></i>
+                        AI Ethics & Mechine Learning
+                    </span>
+                </div>
+                
+                <h1 class="hero-title">Building Ethical AI , Machine Learning Applications  & Solutions</h1>
+                
+                <p class="hero-subtitle">
+                    Advanced Diploma in ICT graduate specializing in <span class="hero-highlight">Application Development</span>, 
+                    currently enhancing expertise through CAPACITI's AI Learnership. 
+                    Passionate about creating responsible, user-centered AI solutions.
+                </p>
+                
+                <div class="recruiter-box animate delay-1">
+                    <h4><i class="fas fa-bullseye"></i> Looking For:</h4>
+                    <p>Junior Application Developer roles, AI-powered solution development, or IT Service Desk positions where I can apply my technical skills in Python, web development, and ethical AI implementation.</p>
+                </div>
+                
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn-primary animate delay-1">
+                        <i class="fas fa-code-branch"></i> View My Projects
+                    </a>
+                    <a href="#contact" class="btn-secondary animate delay-1">
+                        <i class="fas fa-paper-plane"></i> Contact Me
+                    </a>
+                    <a href="http://linkedin.com/in/sibane-ngubane-395a23230" target="_blank" class="btn-secondary animate delay-2">
+                        <i class="fab fa-linkedin"></i> LinkedIn Profile
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="container">
+            <h2 class="section-title animate">About Me</h2>
+            <p class="section-subtitle animate">Application Developer with a focus on ethical AI and Machine Learning</p>
+            
+            <div class="about-content">
+                <div class="about-text animate">
+                    <h3>Ethical AI Application Developer</h3>
+                    <p>As an Advanced Diploma in ICT graduate specializing in Application Development, I combine strong programming fundamentals with a focus on ethical AI implementation and practical problem-solving.</p>
+                    <p>My current AI Learnership at CAPACITI enhances my technical abilities with real-world IT operations experience and exposure to responsible AI applications.</p>
+                    <p>I'm passionate about developing applications that not only solve problems but do so responsibly, whether through web development, automation tools, or ethical AI systems.</p>
+                    
+                    <div class="qualification-item animate delay-1">
+                        <div class="qualification-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="qualification-content">
+                            <h4>Advanced Diploma in ICT</h4>
+                            <div class="date">Specialized in Application Development • 2025</div>
+                            <p>Comprehensive training in software development, system design, and technical problem-solving with a focus on practical application development.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="qualification-item animate delay-2">
+                        <div class="qualification-icon">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <div class="qualification-content">
+                            <h4>Machine Learning & AI Learnership</h4>
+                            <div class="date">CAPACITI • Current</div>
+                            <p>Practical training in Machine Learning combined with AI application development and ethical implementation.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="about-stats animate delay-1">
+                    <div class="stat-item">
+                        <div class="stat-number">8+</div>
+                        <div class="stat-label">Projects Completed</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">Python</div>
+                        <div class="stat-label">Primary Language</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">Full Stack</div>
+                        <div class="stat-label">Web Development</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">AI Ethics</div>
+                        <div class="stat-label">Special Interest</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section" id="skills" style="background: rgba(30, 41, 59, 0.5);">
+        <div class="container">
+            <h2 class="section-title animate">Technical Skills</h2>
+            <p class="section-subtitle animate">Balanced expertise in application development, AI ethics, and Machine Learning</p>
+            
+            <div class="skills-container">
+                <div class="skill-category animate">
+                    <div class="category-header">
+                        <div class="category-icon" style="background: rgba(37, 99, 235, 0.2); color: var(--dev-blue);">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <h3 class="category-title">Application Development</h3>
+                    </div>
+                    
+                    <ul class="skill-items">
+                        <li class="skill-item">
+                            <div class="skill-name">
+                                <i class="fab fa-python"></i>
+                                <span>Python Development</span>
+                            </div>
+                        </li>
+                        <li class="skill-item">
+                            <div class="skill-name">
+                                <i class="fas fa-code"></i>
+                                <span>Web Development (HTML/CSS/JS)</span>
+                            </div>
+                        </li>
+                        <li class="skill-item">
+                            <div class="skill-name">
+                                <i class="fas fa-database"></i>
+                                <span>Database Management (SQL)</span>
+                            </div>
+                        </li>
+                        <li class="skill-item">
+                            <div class="skill-name">
+                                <i class="fab fa-git-alt"></i>
+                                <span>Git & Version Control</span>
+                            </div>
+                        </li>
+                        <li class="skill-item">
+                            <div class="skill-name">
+                                <i class="fas fa-plug"></i>
+                                <span>API Development & Integration</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="skill-category animate delay-1">
+                    <div class="category-header">
+                        <div class="category-icon" style="background: rgba(13, 148, 136, 0.2); color: var(--ethics-teal);">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h3 class="category-title">AI Ethics & Machine Learning</h3>
+                    </div>
+                    
+                    <ul class="skill-items">
+                        <li class="skill-item">
+                            <div class="skill-name">
+                                <i class="fas fa-brain"></i>
+                                <span>AI/ML Concepts & Applications</span>
+                            </div>
+                        </li>
+                        <li class="skill-item">
+                            <div class="skill-name">
+                                <i class="fas fa-balance-scale"></i>
+                                <span>AI Bias Detection & Ethics</span>
+                            </div>
+                        </li>
+                        <li class="skill-item">
+                            <div class="skill-name">
+                                <i class="fas fa-headset"></i>
+                                <span>AI Chatbots $ Convesational AI</span>
+                            </div>
+                        </li>
+                        <li class="skill-item">
+                            <div class="skill-name">
+                                <i class="fas fa-tools"></i>
+                                <span>National Language Processing</span>
+                            </div>
+                        </li>
+                        <li class="skill-item">
+                            <div class="skill-name">
+                                <i class="fas fa-users"></i>
+                                <span>Prompt Enginnering Techniques</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="section" id="experience">
+        <div class="container">
+            <h2 class="section-title animate">Experience & Learning</h2>
+            <p class="section-subtitle animate">Practical experience combined with structured learning programs</p>
+            
+            <div class="experience-timeline">
+                <div class="timeline-item animate">
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <div>
+                                <h3 class="timeline-title">Service Desk & AI Learnership</h3>
+                                <p class="timeline-subtitle">CAPACITI • Durban, South Africa</p>
+                            </div>
+                            <span class="timeline-tag">Current</span>
+                        </div>
+                        <ul class="timeline-list">
+                            <li>Developing practical skills in IT service desk operations and incident management</li>
+                            <li>Learning AI concepts with focus on ethical implementation and bias detection</li>
+                            <li>Implementing automation solutions for common service desk tasks</li>
+                            <li>Gaining hands-on experience with industry tools and best practices</li>
+                            <li>Working on real-world projects that combine AI with service desk operations</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="timeline-item animate delay-1">
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <div>
+                                <h3 class="timeline-title">Advanced Diploma in ICT</h3>
+                                <p class="timeline-subtitle">Specialized in Application Development</p>
+                            </div>
+                            <span class="timeline-tag">2025</span>
+                        </div>
+                        <ul class="timeline-list">
+                            <li>Specialized coursework in software development methodologies</li>
+                            <li>Comprehensive training in Python programming and web technologies</li>
+                            <li>Project-based learning in application design and implementation</li>
+                            <li>Developed strong foundation in system architecture and problem-solving</li>
+                            <li>Completed multiple application development projects</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="timeline-item animate delay-2">
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <div>
+                                <h3 class="timeline-title">Personal Development & Projects</h3>
+                                <p class="timeline-subtitle">Continuous Learning Journey</p>
+                            </div>
+                            <span class="timeline-tag">Ongoing</span>
+                        </div>
+                        <ul class="timeline-list">
+                            <li>Continuously expanding knowledge in AI ethics and bias detection</li>
+                            <li>Developing personal projects that address real-world AI challenges</li>
+                            <li>Staying current with industry trends and emerging technologies</li>
+                            <li>Building portfolio of practical applications and ethical AI solutions</li>
+                            <li>Contributing to open source projects and technical communities</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section" id="projects" style="background: rgba(30, 41, 59, 0.5);">
+        <div class="container">
+            <h2 class="section-title animate">My Projects</h2>
+            <p class="section-subtitle animate">Practical applications of development skills focusing on ethical AI solutions</p>
+            
+            <div class="projects-grid">
+                <!-- Creative Writing Studio -->
+                <div class="project-card featured-project animate">
+                    <div class="featured-badge">
+                        <i class="fas fa-pen-fancy"></i> Full Stack Web App
+                    </div>
+                    <div class="project-header" style="background: linear-gradient(135deg, #9333EA, #3B82F6);">
+                        <div class="project-overlay">
+                            <span class="project-type">Web Application</span>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Creative Writing Studio</h3>
+                        <p class="project-description">
+                            A full-stack web application for creative writers featuring user authentication, document management, AI-powered writing assistance, and collaborative editing tools. Built with modern web technologies.
+                        </p>
+                        
+                        <div class="project-tech">
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">Node.js</span>
+                            <span class="tech-tag">MongoDB</span>
+                            <span class="tech-tag">Authentication</span>
+                            <span class="tech-tag">AI Integration</span>
+                        </div>
+                        
+                        <div class="project-links">
+                            <a href="https://github.com/sibane290/creative-writing-studio" target="_blank" class="project-link">
+                                <i class="fab fa-github"></i> View Code
+                            </a>
+                            
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Resume Builder -->
+                <div class="project-card animate delay-1">
+                    <div class="featured-badge" style="background: var(--dev-blue);">
+                        <i class="fas fa-file-alt"></i> Web Tool
+                    </div>
+                    <div class="project-header" style="background: linear-gradient(135deg, #2563EB, #7C3AED);">
+                        <div class="project-overlay">
+                            <span class="project-type">Web Application</span>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Professional Resume Builder</h3>
+                        <p class="project-description">
+                            A modern, responsive web application that allows users to create, customize, and download professional resumes. Features real-time preview, multiple templates, and export functionality for creating impressive CVs.
+                        </p>
+                        
+                        <div class="project-tech">
+                            <span class="tech-tag">HTML5</span>
+                            <span class="tech-tag">CSS3</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">Responsive Design</span>
+                            <span class="tech-tag">Web App</span>
+                        </div>
+                        
+                        <div class="project-links">
+                            <a href="https://github.com/sibane290/NewResume" target="_blank" class="project-link">
+                                <i class="fab fa-github"></i> View Code
+                            </a>
+                            <a href="https://sibaneresumebuilder.netlify.app/" target="_blank" class="project-link">
+                                <i class="fas fa-external-link-alt"></i> Live Demo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resume Builder -->
+                <div class="project-card animate delay-1">
+                    <div class="featured-badge" style="background: var(--dev-blue);">
+                        <i class="fas fa-file-alt"></i> Web Tool
+                    </div>
+                    <div class="project-header" style="background: linear-gradient(135deg, #2563EB, #7C3AED);">
+                        <div class="project-overlay">
+                            <span class="project-type">Web Application</span>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Study Buddy</h3>
+                        <p class="project-description">
+                            A modern, responsive web application that allows users to create, customize, and download professional resumes. Features real-time preview, multiple templates, and export functionality for creating impressive CVs.
+                        </p>
+                        
+                        <div class="project-tech">
+                            <span class="tech-tag">HTML5</span>
+                            <span class="tech-tag">CSS3</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">Responsive Design</span>
+                            <span class="tech-tag">Web App</span>
+                        </div>
+                        
+                        <div class="project-links">
+                            <a href="https://github.com/sibane290/StuddyBuddy-AI-Chatbot/"target="_blank" class="project-link">
+                                <i class="fab fa-github"></i> View Code
+                            </a>
+                            
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bias Audit Report -->
+                <div class="project-card animate delay-2">
+                    <div class="featured-badge" style="background: var(--ethics-teal);">
+                        <i class="fas fa-balance-scale"></i> AI Ethics
+                    </div>
+                    <div class="project-header" style="background: linear-gradient(135deg, #0D9488, #10B981);">
+                        <div class="project-overlay">
+                            <span class="project-type">AI Ethics Tool</span>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Bias Audit Report Tool</h3>
+                        <p class="project-description">
+                            An advanced AI bias detection and auditing tool that analyzes algorithms for potential biases and generates comprehensive audit reports. Focuses on ethical AI implementation and fairness in machine learning models.
+                        </p>
+                        
+                        <div class="project-tech">
+                            <span class="tech-tag ethics">AI Ethics</span>
+                            <span class="tech-tag ethics">Bias Detection</span>
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Machine Learning</span>
+                            <span class="tech-tag">Data Analysis</span>
+                        </div>
+                        
+                        <div class="project-links">
+                            <a href="https://github.com/sibane290/Sentient" target="_blank" class="project-link">
+                                <i class="fab fa-github"></i> View Code
+                            </a>
+                            <a href="https://sentimentsearch.netlify.app/" target="_blank" class="project-link">
+                                <i class="fas fa-external-link-alt"></i> Live Demo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Modern Web Application -->
+                <div class="project-card animate delay-3">
+                    <div class="featured-badge" style="background: #8B5CF6;">
+                        <i class="fas fa-code"></i> Web App
+                    </div>
+                    <div class="project-header" style="background: linear-gradient(135deg, #8B5CF6, #EC4899);">
+                        <div class="project-overlay">
+                            <span class="project-type">Web Application</span>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Modern Web Application</h3>
+                        <p class="project-description">
+                            A responsive web application demonstrating advanced frontend development skills, modern UI/UX principles, and seamless user interactions. Features include dynamic content loading and responsive design.
+                        </p>
+                        
+                        <div class="project-tech">
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">HTML5</span>
+                            <span class="tech-tag">CSS3</span>
+                            <span class="tech-tag">API Integration</span>
+                            <span class="tech-tag">Responsive Design</span>
+                        </div>
+                        
+                        <div class="project-links">
+                            <a href="https://github.com/sibane290" target="_blank" class="project-link">
+                                <i class="fab fa-github"></i> View Code
+                            </a>
+                            <a href="https://preview-f33y6n8uc4jk.devv.app/" target="_blank" class="project-link">
+                                <i class="fas fa-external-link-alt"></i> Live Demo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="project-count animate delay-4">
+                <h3><i class="fas fa-trophy"></i> 8+ Projects Completed</h3>
+                <p style="color: var(--text-gray); max-width: 600px; margin: 0 auto;">
+                    Demonstrating practical application development skills with a focus on ethical AI implementation, full-stack development, and real-world problem solving
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+        <div class="container">
+            <h2 class="section-title animate">Get In Touch</h2>
+            <p class="section-subtitle animate">Open to Application Developer roles, AI ethics projects, and IT service opportunities</p>
+            
+            <div class="contact-container">
+                <div class="contact-info animate">
+                    <h3 style="margin-bottom: 2rem;">Contact Information</h3>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Phone</h4>
+                            <p>076 577 9723</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Email</h4>
+                            <p>sibanesibane19@gmail.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Location</h4>
+                            <p>Durban, South Africa</p>
+                            <p style="color: var(--text-gray); font-size: 0.9rem;">Available for remote, hybrid, or on-site opportunities</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fab fa-linkedin"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>LinkedIn</h4>
+                            <a href="http://linkedin.com/in/sibane-ngubane-395a23230" target="_blank" style="color: var(--dev-blue); text-decoration: none;">
+                                linkedin.com/in/sibane-ngubane-395a23230
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form animate delay-1">
+                    <h3 style="margin-bottom: 2rem;">Send a Message</h3>
+                    
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-control" placeholder="Your name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-control" placeholder="your.email@example.com" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Subject</label>
+                            <input type="text" class="form-control" placeholder="Opportunity or inquiry" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Message</label>
+                            <textarea class="form-control" placeholder="Tell me about the opportunity or project..." required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary" style="width: 100%;">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="logo" style="margin-bottom: 1rem;">
+                        <span>Sibane Ngubane</span>
+                        <span class="logo-badge" style="font-size: 0.8rem;">Dev & AI Ethics</span>
+                    </div>
+                    <p style="color: var(--text-gray); max-width: 400px;">
+                        Application Developer • AI Ethics Specialist • IT Service Professional
+                    </p>
+                </div>
+                
+                <div class="social-links">
+                    <a href="http://linkedin.com/in/sibane-ngubane-395a23230" target="_blank" class="social-link">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="https://github.com/sibane290" target="_blank" class="social-link">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="mailto:sibanesibane19@gmail.com" class="social-link">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                    <a href="tel:0765779723" class="social-link">
+                        <i class="fas fa-phone"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Sibane Ngubane. Advanced Diploma in ICT (Application Development) • CAPACITI Service Desk & AI Learnership</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                document.querySelector('.nav-links').classList.remove('active');
+            });
+        });
+        
+        // Active Navigation
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let current = '';
+            const scrollPos = window.scrollY + 100;
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if(scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if(link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // Header scroll effect
+            const header = document.querySelector('.header');
+            if(window.scrollY > 50) {
+                header.style.background = "rgba(15, 23, 42, 0.98)";
+                header.style.backdropFilter = "blur(10px)";
+            } else {
+                header.style.background = "rgba(15, 23, 42, 0.95)";
+            }
+        });
+        
+        // Form Submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const name = this.querySelector('input[type="text"]').value;
+            const email = this.querySelector('input[type="email"]').value;
+            
+            // Simulate form submission
+            alert(`Thank you, ${name}! Your message has been sent. I'll respond to ${email} within 24 hours.`);
+            this.reset();
+        });
+        
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Animate elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all elements with animate classes
+        document.querySelectorAll('.animate, .delay-1, .delay-2, .delay-3, .delay-4').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // CV Download Simulation
+        document.querySelectorAll('a[href="#contact"]').forEach(link => {
+            if(link.textContent.includes('Download')) {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    alert('For my full resume, please email me at sibanesibane19@gmail.com or connect with me on LinkedIn.');
+                });
+            }
+        });
+        
+        // Project hover effects
+        document.querySelectorAll('.project-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                if(this.classList.contains('featured-project')) {
+                    this.style.boxShadow = '0 15px 50px rgba(13, 148, 136, 0.3)';
+                }
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.boxShadow = '';
+            });
+        });
+    </script>
+</body>
+</html>
